@@ -5,8 +5,7 @@ public class Invoice {
     private double amount;
     private double tax;
 
-    public Invoice(Long invoiceId, double amount, double tax) {
-        this.invoiceId = invoiceId;
+    public Invoice(double amount, double tax) {
         this.amount = amount;
         this.tax = tax;
     }

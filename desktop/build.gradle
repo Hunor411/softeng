@@ -1,0 +1,11 @@
+plugins {
+    id 'application'
+}
+
+application {
+    mainClass = "edu.bbte.softeng.dhim2228.Main"
+}
+
+dependencies {
+    implementation project (":backend")
+}
