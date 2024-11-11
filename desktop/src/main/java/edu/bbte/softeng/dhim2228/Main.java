@@ -63,10 +63,10 @@ public class Main {
     private static void updateInvoice() {
         log.info("Update invoice...");
         System.out.print("Add meg a frissitendo szamla ID-jat: ");
-        long id = scanner.nextLong();
+        final long id = scanner.nextLong();
 
         System.out.print("Add meg az új osszeget: ");
-        double newAmount = scanner.nextDouble();
+        final double newAmount = scanner.nextDouble();
         scanner.nextLine();
 
         System.out.print("Add meg az új adot: ");
