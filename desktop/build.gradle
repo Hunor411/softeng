@@ -6,6 +6,10 @@ application {
     mainClass = "edu.bbte.softeng.dhim2228.Main"
 }
 
+run {
+    standardInput = System.in
+}
+
 dependencies {
     implementation project (":backend")
 }
