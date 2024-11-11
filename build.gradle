@@ -1,6 +1,12 @@
 subprojects {
     apply plugin: 'java'
 
+    sourceSets {
+        main {
+            resources.srcDir rootProject.file('src/main/resources')
+        }
+    }
+
     repositories {
         mavenCentral()
     }
