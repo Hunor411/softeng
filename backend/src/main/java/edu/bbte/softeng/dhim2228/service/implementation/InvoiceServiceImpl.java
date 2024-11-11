@@ -1,9 +1,9 @@
-package service.implementation;
+package edu.bbte.softeng.dhim2228.service.implementation;
 
 import edu.bbte.softeng.dhim2228.model.Invoice;
 import edu.bbte.softeng.dhim2228.repository.InvoiceDAO;
 import edu.bbte.softeng.dhim2228.repository.inmemory.InmemoryInvoice;
-import service.InvoiceService;
+import edu.bbte.softeng.dhim2228.service.InvoiceService;
 
 import java.util.List;
 

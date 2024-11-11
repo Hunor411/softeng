@@ -2,9 +2,11 @@ package edu.bbte.softeng.dhim2228;
 
 import edu.bbte.softeng.dhim2228.model.Invoice;
 import edu.bbte.softeng.dhim2228.repository.inmemory.InmemoryInvoice;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.Scanner;
 
+@Slf4j
 public class Main {
     private static final InmemoryInvoice invoiceDAO = new InmemoryInvoice();
     private static final Scanner scanner = new Scanner(System.in);
@@ -36,6 +38,7 @@ public class Main {
     }
 
     private static void createInvoice() {
+        log.info("Create invoice...");
         System.out.print("Add meg az összeget: ");
         double amount = scanner.nextDouble();
 
@@ -50,6 +53,7 @@ public class Main {
     }
 
     private static void displayInvoices() {
+        log.info("Display invoices...");
         System.out.println("Számlák listája:");
         for (Invoice invoice : invoiceDAO.getAllInvoices()) {
             System.out.println(invoice);
@@ -57,6 +61,7 @@ public class Main {
     }
 
     private static void updateInvoice() {
+        log.info("Update invoice...");
         System.out.print("Add meg a frissitendo szamla ID-jat: ");
         long id = scanner.nextLong();
 
@@ -75,6 +80,7 @@ public class Main {
     }
 
     private static void deleteInvoice() {
+        log.info("Delete invoice...");
         System.out.print("Add meg a torlendo szamla ID-jat: ");
         long id = scanner.nextLong();
 

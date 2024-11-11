@@ -1,4 +1,4 @@
-package service;
+package edu.bbte.softeng.dhim2228.service;
 
 import edu.bbte.softeng.dhim2228.model.Invoice;
 

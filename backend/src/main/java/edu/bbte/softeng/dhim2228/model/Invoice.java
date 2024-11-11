@@ -33,5 +33,14 @@ public class Invoice {
     public void setTax(double tax) {
         this.tax = tax;
     }
+
+    @Override
+    public String toString() {
+        return "Invoice{" +
+                "invoiceId=" + invoiceId +
+                ", amount=" + amount +
+                ", tax=" + tax +
+                '}';
+    }
 }
 
