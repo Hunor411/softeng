@@ -34,6 +34,10 @@ public class Invoice {
         this.tax = tax;
     }
 
+    public void calculateTax(double taxRate) {
+        this.tax = this.amount * taxRate;
+    }
+
     @Override
     public String toString() {
         return "Invoice{" +
