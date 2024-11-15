@@ -40,11 +40,11 @@ public class Invoice {
 
     @Override
     public String toString() {
-        return "Invoice {"
-                + "\tinvoiceId = " + invoiceId + "\n"
-                + "\tamount = " + amount + "\n"
-                + "tax = " + tax + "\n"
-                + '}';
+        return "Invoice { "
+                + "invoiceId = " + invoiceId
+                + " amount = " + amount
+                + " tax = " + tax
+                + " }";
     }
 }
 
