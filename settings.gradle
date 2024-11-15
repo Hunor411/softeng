@@ -1,0 +1,4 @@
+rootProject.name = 'dhim2228-softeng'
+include 'backend'
+include 'desktop'
+

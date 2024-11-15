@@ -1,0 +1,22 @@
+plugins {
+    id 'maven-publish'
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.9.1'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            groupId = "edu.bbte.softeng.dhin2228"
+            artifactId = "backend"
+
+            from components.java
+        }
+    }
+}

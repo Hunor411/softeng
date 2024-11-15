@@ -1,0 +1,27 @@
+plugins {
+    id 'application'
+    id 'maven-publish'
+}
+
+application {
+    mainClass = "edu.bbte.softeng.dhim2228.Main"
+}
+
+run {
+    standardInput = System.in
+}
+
+dependencies {
+    implementation project (":backend")
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            groupId = "edu.bbte.softeng.dhin2228"
+            artifactId = "desktop"
+
+            from components.java
+        }
+    }
+}
