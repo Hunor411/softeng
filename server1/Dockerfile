@@ -10,7 +10,6 @@ FROM eclipse-temurin:21-jre-alpine
 
 WORKDIR /usr/app
 
-COPY --from=build-env /src/build/libs/spring-gradle-multistage.jar ./
+COPY --from=build-env /src/build/libs/src.jar ./
 
-CMD java -jar spring-gradle-multistage.jar
-
+CMD java -jar src.jar
