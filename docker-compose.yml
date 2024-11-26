@@ -17,14 +17,10 @@ services:
     container_name: service3
     ports:
       - "8081:8081"
-    depends_on:
-      - db
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/teacher_db
-      - SPRING_DATASOURCE_USERNAME=admin
-      - SPRING_DATASOURCE_PASSWORD=admin
-      - SPRING_JPA_HIBERNATE_DDL_AUTO=none
-      - SERVER_PORT=8080
+      - SERVER1_URL=http://localhost:8081/api
+      - SERVER2_URL=http://localhost:8081/api
+      - SERVER_PORT=8081
 
 volumes:
   postgres_data:
