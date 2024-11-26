@@ -10,10 +10,10 @@ type TeacherRepository struct {
 }
 
 func (r *TeacherRepository) GetByID(id int) (*model.Teacher, error) {
-		row := r.DB.QueryRow("SELECT id, name, subject, age FROM teacher WHERE id = $1", id)
+		row := r.DB.QueryRow("SELECT id, name, subject, email FROM teacher WHERE id = $1", id)
 
 		var teacher model.Teacher
-		err := row.Scan(&teacher.ID, &teacher.Name, &teacher.Subject, &teacher.Age)
+		err := row.Scan(&teacher.ID, &teacher.Name, &teacher.Subject, &teacher.Name)
 		if err != nil {
 			return nil, err
 		}
@@ -21,7 +21,7 @@ func (r *TeacherRepository) GetByID(id int) (*model.Teacher, error) {
 }
 
 func (r *TeacherRepository) GetAll() ([]model.Teacher, error) {
-		rows, err := r.DB.Query("SELECT id, name, subject, age FROM teacher")
+		rows, err := r.DB.Query("SELECT id, name, subject, email FROM teacher")
 		if err != nil {
 			return nil, err
 		}
@@ -30,7 +30,7 @@ func (r *TeacherRepository) GetAll() ([]model.Teacher, error) {
 		var teachers []model.Teacher
 		for rows.Next() {
 			var teacher model.Teacher
-			err := rows.Scan(&teacher.ID, &teacher.Name, &teacher.Subject, &teacher.Age)
+			err := rows.Scan(&teacher.ID, &teacher.Name, &teacher.Subject, &teacher.Name)
 			if err != nil {
 				return nil, err
 			}

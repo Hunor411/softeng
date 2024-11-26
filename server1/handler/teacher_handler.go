@@ -2,9 +2,10 @@ package handler
 
 import (
 	"encoding/json"
+	"log"
 	"net/http"
-	"strconv"
 	"server1/repository"
+	"strconv"
 
 	"github.com/gorilla/mux"
 )
@@ -34,6 +35,7 @@ func (h *TeacherHandler) GetTeacherByID(w http.ResponseWriter, r *http.Request) 
 func (h *TeacherHandler) GetAllTeachers(w http.ResponseWriter, r *http.Request) {
 		teachers, err := h.Repo.GetAll()
 		if err != nil {
+			log.Fatal(err)
 			http.Error(w, "Error fetching teachers", http.StatusInternalServerError)
 			return
 		}
