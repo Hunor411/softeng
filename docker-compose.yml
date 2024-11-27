@@ -24,6 +24,8 @@ services:
     restart: unless-stopped
     depends_on:
       - db
+    ports:
+      - "8083:8080"
 
   service2:
     build: ./server2
@@ -48,6 +50,9 @@ services:
     environment:
       - SERVER1_URL=http://localhost:8080/api
       - SERVER2_URL=http://localhost:8080/api
+    depends_on:
+      - service1
+      - service2
 
 volumes:
   postgres_data:

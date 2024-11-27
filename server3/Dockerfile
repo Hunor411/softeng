@@ -10,6 +10,6 @@ FROM eclipse-temurin:21-jre-alpine
 
 WORKDIR /usr/app
 
-COPY --from=build-env /src/build/libs/src.jar ./
+COPY --from=build-env /src/build/libs/server3.jar ./
 
-CMD java -jar src.jar
+CMD java -jar server3.jar
