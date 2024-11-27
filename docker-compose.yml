@@ -48,8 +48,8 @@ services:
     ports:
       - "8081:8080"
     environment:
-      - SERVER1_URL=http://localhost:8080/api
-      - SERVER2_URL=http://localhost:8080/api
+      - SERVER1_URL=http://service1:8080/api
+      - SERVER2_URL=http://service2:8080/api
     depends_on:
       - service1
       - service2

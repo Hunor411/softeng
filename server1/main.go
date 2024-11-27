@@ -22,8 +22,8 @@ func main() {
 
 		r.Use(middleware.LoggingMiddleware)
 
-		r.HandleFunc("/api/teachers", teacherHandler.GetAllTeachers).Methods("GET")
-		r.HandleFunc("/api/teachers/{id}", teacherHandler.GetTeacherByID).Methods("GET")
+		r.HandleFunc("/api/teacher", teacherHandler.GetAllTeachers).Methods("GET")
+		r.HandleFunc("/api/teacher/{id}", teacherHandler.GetTeacherByID).Methods("GET")
 
 		log.Println("Server running on port 8080")
 		log.Fatal(http.ListenAndServe(":8080", r))
