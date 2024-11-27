@@ -36,7 +36,7 @@ services:
       - DB_NAME=class_db
     restart: unless-stopped
     ports:
-      - "8081:8081"
+      - "8080:8080"
     depends_on:
       - db
 
@@ -44,10 +44,10 @@ services:
     build: ./server3
     container_name: service3-java
     ports:
-      - "8081:8081"
+      - "8081:8080"
     environment:
-      - SERVER1_URL=http://localhost:8081/api
-      - SERVER2_URL=http://localhost:8081/api
+      - SERVER1_URL=http://localhost:8080/api
+      - SERVER2_URL=http://localhost:8080/api
 
 volumes:
   postgres_data:
