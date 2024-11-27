@@ -6,7 +6,9 @@ import routesForCalsses from './routes/class.route.js';
 const app = express();
 const port = 8080;
 
-app.use(morgan('tiny'));
+morgan.token('date', () => new Date().toISOString().replace('T', ' ').split('.')[0].replaceAll('-', '/'));
+const customFormat = ':date HTTP Method: :method, URI: :url';
+app.use(morgan(customFormat));
 
 app.use('/api/class', routesForCalsses);
 

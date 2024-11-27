@@ -19,7 +19,6 @@ func Connect() *sql.DB {
 		if host == "" || port == "" || user == "" || password == "" || dbname == "" {
 			log.Fatal("Missing required environment variables (DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME)")
 		}
-		log.Println(host, port, user, password, dbname)
 
 		connStr := fmt.Sprintf("host=%s port=%s user=%s password=%s dbname=%s sslmode=disable",
 			host, port, user, password, dbname,

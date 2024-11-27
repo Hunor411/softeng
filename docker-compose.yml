@@ -11,6 +11,11 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./init-scripts:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin"]
+      interval: 5s
+      timeout: 10s
+      retries: 5
 
   service1:
     build: ./server1
@@ -23,7 +28,8 @@ services:
       - DB_NAME=teacher_db
     restart: unless-stopped
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   service2:
     build: ./server2
@@ -38,7 +44,8 @@ services:
     ports:
       - "8080:8080"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   service3:
     build: ./server3
