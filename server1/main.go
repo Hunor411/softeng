@@ -5,6 +5,7 @@ import (
 		"net/http"
 		"server1/db"
 		"server1/handler"
+		"server1/middleware"
 		"server1/repository"
 
 		"github.com/gorilla/mux"
@@ -18,6 +19,9 @@ func main() {
 		teacherHandler := &handler.TeacherHandler{Repo: repo}
 
 		r := mux.NewRouter()
+
+		r.Use(middleware.LoggingMiddleware)
+
 		r.HandleFunc("/api/teachers", teacherHandler.GetAllTeachers).Methods("GET")
 		r.HandleFunc("/api/teachers/{id}", teacherHandler.GetTeacherByID).Methods("GET")
 
