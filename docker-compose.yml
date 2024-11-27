@@ -24,8 +24,6 @@ services:
     restart: unless-stopped
     depends_on:
       - db
-    ports:
-      - "8083:8080"
 
   service2:
     build: ./server2
