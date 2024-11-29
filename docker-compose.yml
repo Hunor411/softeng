@@ -1,0 +1,63 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:latest
+    container_name: postgresql
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+    restart: unless-stopped
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin"]
+      interval: 5s
+      timeout: 10s
+      retries: 5
+
+  service1:
+    build: ./server1
+    container_name: service1-go
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=admin
+      - DB_PASSWORD=admin
+      - DB_NAME=teacher_db
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+
+  service2:
+    build: ./server2
+    container_name: service2-nodeJs
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=admin
+      - DB_PASSWORD=admin
+      - DB_NAME=class_db
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  service3:
+    build: ./server3
+    container_name: service3-java
+    ports:
+      - "8081:8080"
+    environment:
+      - SERVER1_URL=http://service1:8080/api
+      - SERVER2_URL=http://service2:8080/api
+    depends_on:
+      - service1
+      - service2
+
+volumes:
+  postgres_data:
