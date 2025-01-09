@@ -30,7 +30,7 @@ test:
 
 build-server1:
   stage: build-server1-go
-  image: golang:1.20-alpine
+  image: golang:1.23-alpine
   script:
     - cd server1
     - go mod tidy
