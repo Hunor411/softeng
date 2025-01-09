@@ -11,6 +11,10 @@ lint:
   script:
     - cd server3
     - gradle check
+  cache:
+    key: server3-gradle-cache
+    paths:
+      - server3/.gradle
 
 test:
   stage: test-server2
