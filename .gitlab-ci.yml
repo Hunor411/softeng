@@ -1,7 +1,7 @@
 stages:
   - lint-server3
   - test-server2
-  # - build-server1-go
+  - build-server1-go
   - build-server2-node-js
   # - build-server3-java
 
@@ -27,6 +27,19 @@ test:
     paths:
       - server2/coverage
     expire_in: 30d
+
+build-server1:
+  stage: build-server1-go
+  image: golang:1.20-alpine
+  script:
+    - cd server1
+    - go mod tidy
+    - go build -o server1
+  cache:
+    key: server1-go-modules
+    paths:
+      - server1/go.mod
+      - server1/go.sum
 
 build-server2:
   stage: build-server2-node-js
