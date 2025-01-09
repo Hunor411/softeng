@@ -4,6 +4,7 @@ stages:
   - build-server1-go
   - build-server2-node-js
   - build-server3-java
+  - upload-test-report
 
 lint:
   stage: lint-server3
@@ -69,3 +70,18 @@ build-server3:
     key: server3-gradle-cache
     paths:
       - server3/.gradle
+
+upload-test-report:
+  stage: upload-test-report
+  image: alpine:latest
+  script:
+    - mkdir -p public
+    - cp -r server2/coverage/* public/
+  artifacts:
+    paths:
+      - public
+    expire_in: 14d
+  only:
+    - release
+  dependencies:
+    - test
