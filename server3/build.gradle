@@ -1,11 +1,18 @@
 plugins {
   id 'java'
   id 'org.springframework.boot' version '3.4.0'
+  id 'checkstyle'
 }
 
 java {
   sourceCompatibility = JavaVersion.VERSION_21
   targetCompatibility = JavaVersion.VERSION_21
+}
+
+checkstyle {
+  toolVersion = '10.12.0'
+  ignoreFailures = false
+  configFile = file("${project.rootDir}/checkstyle.xml")
 }
 
 repositories {

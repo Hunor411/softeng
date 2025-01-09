@@ -1,0 +1,10 @@
+stages:
+  - lint
+
+lint:
+  stage: lint
+  image: gradle:8.4.0-jdk21-jammy
+  script:
+    - cd server3
+    - gradle check
+
