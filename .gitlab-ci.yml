@@ -18,5 +18,5 @@ test:
     - npm test
   artifacts:
     paths:
-      - coverage
+      - server2/coverage
     expire_in: 30d
