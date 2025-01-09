@@ -3,7 +3,7 @@ stages:
   - test-server2
   - build-server1-go
   - build-server2-node-js
-  # - build-server3-java
+  - build-server3-java
 
 lint:
   stage: lint-server3
@@ -54,3 +54,14 @@ build-server2:
       - server2/node_modules
   dependencies:
     - test
+
+build-server3:
+  stage: build-server3-java
+  image: gradle:8.10.0-jdk21-jammy
+  script:
+    - cd server3
+    - gradle build
+  cache:
+    key: server3-gradle-cache
+    paths:
+      - server3/.gradle
