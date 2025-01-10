@@ -100,7 +100,7 @@ deploy-server1:
 
 deploy-server2:
   stage: deploy-server2-node-js
-  images: tomkukral/buildah:0.39
+  image: tomkukral/buildah:0.39
   script:
     - cd server2
     - buildah bud -f Dockerfile -t $CI_REGISTRY_IMAGE/server2:$CI_COMMIT_REF_SLUG .
@@ -111,7 +111,7 @@ deploy-server2:
 
 deploy-server3:
   stage: deploy-server3-java
-  images: tomkukral/buildah:0.39
+  image: tomkukral/buildah:0.39
   script:
     - cd server3
     - buildah bud -f Dockerfile -t $CI_REGISTRY_IMAGE/server3:$CI_COMMIT_REF_SLUG .
