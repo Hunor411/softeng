@@ -1,6 +1,6 @@
 stages:
-  - lint-server3
-  - test-server2
+  - lint-server3-java
+  - test-server2-node-js
   - build-server1-go
   - build-server2-node-js
   - build-server3-java
@@ -9,8 +9,8 @@ stages:
   - deploy-server2-node-js
   - deploy-server3-java
 
-lint:
-  stage: lint-server3
+lint-server3:
+  stage: lint-server3-java
   image: gradle:8.4.0-jdk21-jammy
   script:
     - cd server3
@@ -20,8 +20,8 @@ lint:
     paths:
       - server3/.gradle
 
-test:
-  stage: test-server2
+test-server2:
+  stage: test-server2-node-js
   image: node:18.16.0-alpine
   script:
     - cd server2
@@ -61,7 +61,7 @@ build-server2:
     paths:
       - server2/node_modules
   dependencies:
-    - test
+    - test-server2
 
 build-server3:
   stage: build-server3-java
@@ -73,6 +73,8 @@ build-server3:
     key: server3-gradle-cache
     paths:
       - server3/.gradle
+  dependencies:
+    - lint-server3
 
 upload-test-report:
   stage: upload-test-report
