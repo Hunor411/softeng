@@ -7,7 +7,7 @@ stages:
   - upload-test-report
   - deploy-server1-go
   - deploy-server2-node-js
-  # - deploy-server3-java
+  - deploy-server3-java
 
 lint:
   stage: lint-server3
@@ -108,3 +108,12 @@ deploy-server2:
     - buildah push $CI_REGISTRY_IMAGE/server2:$CI_COMMIT_REF_SLUG
   only:
     - release
+
+deploy-server3:
+  stage: deploy-server3-java
+  images: tomkukral/buildah:0.39
+  script:
+    - cd server3
+    - buildah bud -f Dockerfile -t $CI_REGISTRY_IMAGE/server3:$CI_COMMIT_REF_SLUG .
+    - buildah login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - buildah push $CI_REGISTRY_IMAGE/server3:$CI_COMMIT_REF_SLUG
