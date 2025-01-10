@@ -89,7 +89,7 @@ upload-test-report:
   only:
     - release
   dependencies:
-    - test
+    - test-server2
 
 deploy-server1:
   stage: deploy-server1-go
