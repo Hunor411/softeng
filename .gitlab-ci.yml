@@ -94,5 +94,6 @@ deploy-server1:
   image: tomkukral/buildah:0.39
   script:
     - cd server1
-    # - buildah bud -f Dockerfile -t $CI_REGISTRY_IMAGE/server2:$CI_COMMIT_REF_SLUG .
-    - echo $CI_REGISTRY_IMAGE/server2:$CI_COMMIT_REF_SLUG
+    - buildah bud -f Dockerfile -t $CI_REGISTRY_IMAGE/server2:$CI_COMMIT_REF_SLUG .
+    - buildah login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - buildah push $CI_REGISTRY_IMAGE/server2:$CI_COMMIT_REF_SLUG
