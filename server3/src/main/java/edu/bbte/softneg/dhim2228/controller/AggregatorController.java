@@ -24,6 +24,6 @@ public class AggregatorController {
 
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<String> handleRuntimeException(RuntimeException e) {
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(e.getMessage());
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(e.getMessage()); // ez a sot hosszabb, mint 120 sor, igy nem fit le a gradle check, igy a job sem
     }
 }
