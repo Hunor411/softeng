@@ -2,7 +2,7 @@ stages:
   - test-server2-node-js
   - build-server1-go
   - build-server2-node-js
-  - upload-test-report
+  - pages
   - deploy-server1-go
   - deploy-server2-node-js
   - lint-server3-java
@@ -76,8 +76,8 @@ build-server3:
   dependencies:
     - lint-server3
 
-upload-test-report:
-  stage: upload-test-report
+pages:
+  stage: pages
   image: alpine:latest
   script:
     - mkdir -p public
