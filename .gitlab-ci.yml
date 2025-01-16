@@ -61,7 +61,7 @@ build-server2:
     paths:
       - server2/node_modules
   dependencies:
-    - test-server2-node-js
+    - test-server2
 
 build-server3:
   stage: build-server3-java
@@ -74,7 +74,7 @@ build-server3:
     paths:
       - server3/.gradle
   dependencies:
-    - lint-server3-java
+    - lint-server3
 
 upload-test-report:
   stage: upload-test-report
@@ -89,7 +89,7 @@ upload-test-report:
   only:
     - release
   dependencies:
-    - test-server2-node-js
+    - test-server2
 
 deploy-server1:
   stage: deploy-server1-go
@@ -100,7 +100,7 @@ deploy-server1:
     - buildah login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - buildah push $CI_REGISTRY_IMAGE/server1:$CI_COMMIT_REF_SLUG
   dependencies:
-    - build-server1-go
+    - build-server1
 
 deploy-server2:
   stage: deploy-server2-node-js
@@ -113,7 +113,7 @@ deploy-server2:
   only:
     - release
   dependencies:
-    - build-server2-node-js
+    - build-server2
 
 deploy-server3:
   stage: deploy-server3-java
@@ -124,4 +124,4 @@ deploy-server3:
     - buildah login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - buildah push $CI_REGISTRY_IMAGE/server3:$CI_COMMIT_REF_SLUG
   dependencies:
-    - build-server3-java
+    - build-server3
