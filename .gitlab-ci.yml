@@ -16,7 +16,10 @@ lint-server3:
     - cd server3
     - gradle check
   cache:
-    key: server3-gradle-cache
+    key:
+      files:
+        - server3/build.gradle
+        - server3/gradle.properties
     paths:
       - server3/.gradle
 
@@ -28,7 +31,10 @@ test-server2:
     - npm install
     - npm test
   cache:
-    key: server2-node-modules
+    key:
+      files:
+        - server2/package-lock.json
+        - server2/package.json
     paths:
       - server2/node_modules
   artifacts:
@@ -44,8 +50,11 @@ build-server1:
     - go mod tidy
     - go build -o server1
   cache:
-    key: server1-go-modules
+    key:
+      files:
+        - server1/go.sum
     paths:
+      - /go/pkg/mod
       - server1/go.mod
       - server1/go.sum
 
@@ -57,7 +66,10 @@ build-server2:
     - npm install
     - npm run build
   cache:
-    key: server2-node-modules
+    key:
+      files:
+        - server2/package-lock.json
+        - server2/package.json
     paths:
       - server2/node_modules
   dependencies:
@@ -70,7 +82,10 @@ build-server3:
     - cd server3
     - gradle build
   cache:
-    key: server3-gradle-cache
+    key:
+      files:
+        - server3/build.gradle
+        - server3/gradle.properties
     paths:
       - server3/.gradle
   dependencies:
